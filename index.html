@@ -587,6 +587,27 @@ lang="es">
     @media (max-width:700px){ .jv-valid{ display:none; } }
       @media(max-width:768px){ .ip-grid { grid-template-columns: 1fr !important; } }
     @media(max-width:768px){ .cb-grid { grid-template-columns: 1fr !important; } }
+
+    /* ── PRINT / PDF ── */
+    @media print {
+      @page { size: 1280px 1240px; margin: 0; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+          animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      html, body { background: var(--black) !important; overflow: visible !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      nav { position: absolute !important; }
+      nav a[href^="#"] { display: none !important; }
+      .hero { min-height: 1230px !important; padding-top: 110px !important; padding-bottom: 60px !important; break-after: page; }
+      .section { min-height: 1230px !important; padding-top: 56px !important; padding-bottom: 56px !important; break-after: page; }
+      section, .cta-section, footer { break-inside: avoid; }
+      .section-tag, .section-h, .section-sub, .calc-section-label { break-after: avoid; }
+      .result-row, .result-total, .result-neto, .hstat, .input-group, .exec-card, .cb-grid > div,
+      .ip-grid > div > div, .calc-wrapper > div { break-inside: avoid; }
+      .calc-wrapper, .calc-card, .calc-grid { break-inside: avoid; }
+      [style*="position:sticky"], [style*="position: sticky"] { position: static !important; }
+      input[type=range] { display: none !important; }
+      .cta-btn { display: none !important; }
+    }
 </style>
 <script>document.documentElement.classList.add('locked');</script>
 </head>
@@ -729,8 +750,8 @@ lang="es">
 
     <div class="reveal">
       <div class="section-tag">Jeeves Pay</div>
-      <h2 class="section-h">Paga a tus proveedores.<br><em style="font-style:normal;background:linear-gradient(135deg,var(--pacific),#7ecfde);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">37 días después.</em></h2>
-      <p class="section-sub">Envía dinero a crédito a proveedores locales e internacionales, en cualquier parte del mundo — y paga hasta 37 días después. Liquidez garantizada sin sacrificar relaciones comerciales.</p>
+      <h2 class="section-h">Todos tus reembolsos,<br><em style="font-style:normal;background:linear-gradient(135deg,var(--pacific),#7ecfde);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">en todos los países.</em></h2>
+      <p class="section-sub">En caso de no irse por Kyriba, Jeeves Pay ayudará a Despegar con todos sus reembolsos en diferentes países, desde una sola plataforma.</p>
     </div>
 
     <div class="ip-grid reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
@@ -738,20 +759,20 @@ lang="es">
       <!-- Visual mockup -->
       <div style="background:var(--black-2);border:1px solid var(--black-4);border-radius:20px;padding:32px;position:relative;overflow:hidden;">
         <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(81,172,188,0.1) 0%,transparent 70%);pointer-events:none;"></div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;">Pagos recientes</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;">Reembolsos recientes</div>
 
         <!-- Pay rows -->
         <div style="display:flex;align-items:center;justify-content:space-between;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:36px;height:36px;border-radius:10px;background:var(--pacific-dim);border:1px solid var(--pacific-border);display:flex;align-items:center;justify-content:center;font-size:18px;">🏭</div>
             <div>
-              <div style="font-size:13px;font-weight:700;">Proveedor Local</div>
+              <div style="font-size:13px;font-weight:700;">Reembolso local</div>
               <div style="font-size:11px;color:var(--text-muted);">Transferencia local · moneda local</div>
             </div>
           </div>
           <div style="text-align:right;">
             <div style="font-size:15px;font-weight:800;color:var(--gold);">$240,000</div>
-            <div style="font-size:10px;color:var(--green);font-weight:600;">Enviado ✓</div>
+            <div style="font-size:10px;color:var(--green);font-weight:600;">Reembolsado ✓</div>
           </div>
         </div>
 
@@ -759,36 +780,36 @@ lang="es">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:36px;height:36px;border-radius:10px;background:var(--green-dim);border:1px solid rgba(74,188,160,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;">🌎</div>
             <div>
-              <div style="font-size:13px;font-weight:700;">Supplier USA</div>
+              <div style="font-size:13px;font-weight:700;">Reembolso EE. UU.</div>
               <div style="font-size:11px;color:var(--text-muted);">Internacional · USD</div>
             </div>
           </div>
           <div style="text-align:right;">
             <div style="font-size:15px;font-weight:800;color:var(--green);">$18,500</div>
-            <div style="font-size:10px;color:var(--green);font-weight:600;">Enviado ✓</div>
+            <div style="font-size:10px;color:var(--green);font-weight:600;">Reembolsado ✓</div>
           </div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;margin-bottom:24px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:36px;height:36px;border-radius:10px;background:var(--amber-dim);border:1px solid rgba(212,145,74,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;">🇨🇳</div>
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--amber-dim);border:1px solid rgba(212,145,74,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;">🇧🇷</div>
             <div>
-              <div style="font-size:13px;font-weight:700;">China Supplier</div>
-              <div style="font-size:11px;color:var(--text-muted);">Internacional · CNY</div>
+              <div style="font-size:13px;font-weight:700;">Reembolso Brasil</div>
+              <div style="font-size:11px;color:var(--text-muted);">Internacional · BRL</div>
             </div>
           </div>
           <div style="text-align:right;">
             <div style="font-size:15px;font-weight:800;color:var(--amber);">$6,200</div>
-            <div style="font-size:10px;color:var(--green);font-weight:600;">Enviado ✓</div>
+            <div style="font-size:10px;color:var(--green);font-weight:600;">Reembolsado ✓</div>
           </div>
         </div>
 
         <!-- 37 días badge -->
         <div style="background:linear-gradient(135deg,var(--pacific-dim),rgba(81,172,188,0.04));border:1px solid var(--pacific-border);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:20px;">
-          <div style="font-size:52px;font-weight:900;color:var(--pacific);line-height:1;letter-spacing:-0.04em;">37</div>
+          <div style="font-size:34px;font-weight:900;color:var(--pacific);line-height:1;letter-spacing:-0.04em;">🔁</div>
           <div>
-            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">días para pagar</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Tu flujo de caja, protegido.</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">Alternativa a Kyriba</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Jeeves Pay cubre todos tus reembolsos.</div>
           </div>
         </div>
       </div>
@@ -797,32 +818,24 @@ lang="es">
       <div style="display:flex;flex-direction:column;gap:14px;">
         <div style="background:var(--black-2);border:1px solid var(--pacific-border);border-radius:16px;padding:22px 24px;">
           <div style="font-size:22px;margin-bottom:10px;">🌐</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Pagos internacionales</div>
-          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Norteamérica, Latinoamérica, Europa, Asia y más — desde una sola plataforma, sin intermediarios bancarios.</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Reembolsos en diferentes países</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Reembolsa en distintos países y monedas desde una sola plataforma, sin intermediarios bancarios.</div>
         </div>
         <div style="background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
           <div style="font-size:22px;margin-bottom:10px;">⚡</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Pagos masivos en un clic</div>
-          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Guarda proveedores y ejecuta múltiples pagos simultáneamente sin repetir el proceso.</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Reembolsos masivos en un clic</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Ejecuta múltiples reembolsos simultáneamente sin repetir el proceso.</div>
         </div>
         <div style="background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
           <div style="font-size:22px;margin-bottom:10px;">✅</div>
           <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Aprobaciones configurables</div>
-          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Por usuario, monto o proveedor — flujos de autorización a medida con doble firma opcional.</div>
-        </div>
-        <div style="background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
-          <div style="font-size:22px;margin-bottom:10px;">💰</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Opening Fee único
-            <span class="info-tooltip">
-              <span class="info-icon">i</span>
-              <span class="tooltip-text">Únicamente en Jeeves Pay / Transferencias, Pago a Proveedores</span>
-            </span>
-          </div>
-          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Solo <span style="color:var(--gold);font-weight:700;">1–3.5%</span> al activar la línea — se cobra una sola vez, a diferencia de los bancos tradicionales.</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Por usuario, monto o país — flujos de autorización a medida con doble firma opcional.</div>
         </div>
       </div>
 
     </div>
+
+    <div class="reveal" style="margin-top:20px;font-size:12px;color:var(--text-muted);line-height:1.6;">Costos de Jeeves Pay (Pay in - out por definir de acuerdo a la región, moneda y tasa aprobada).</div>
   </div>
 </section>
 
@@ -1229,12 +1242,12 @@ lang="es">
 
           <!-- Integraciones / Conexiones -->
           <div class="result-row" style="margin-top:12px;">
-            <div class="result-row-top">
+            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
               <div>
                 <div class="result-name">Integraciones / Conexiones</div>
                 <div class="result-sub" style="color:var(--amber);font-weight:700;">Pago único · revisar detalle en la sección de integraciones</div>
               </div>
-              <div class="result-amounts">
+              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
                 <div class="result-mxn" id="res_int_usd" style="font-size:17px;">USD 0</div>
               </div>
             </div>
