@@ -594,6 +594,16 @@ lang="es">
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
           animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
       html, body { background: var(--black) !important; overflow: visible !important; }
+      /* Texto con degradado -> color sólido (los visores de PDF recortan el degradado) */
+      em, .hero h1 em { background: none !important; background-image: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; font-style: normal !important; }
+      .hero h1 em { color: var(--gold) !important; }
+      em[style*="var(--gold)"] { color: var(--gold) !important; }
+      em[style*="var(--pacific)"] { color: var(--pacific) !important; }
+      em[style*="var(--green)"] { color: var(--green) !important; }
+      /* Tarjeta hero: sin sombra grande (en PDF se ve como un fondo negro que tapa los cuadros de abajo) */
+      .hero-card { box-shadow: none !important; }
+      .hero-card-wrap { position: relative; z-index: 1; }
+      .hero-stats { position: relative; z-index: 2; }
       .reveal { opacity: 1 !important; transform: none !important; }
       nav { position: absolute !important; }
       nav a[href^="#"] { display: none !important; }
@@ -601,13 +611,15 @@ lang="es">
       .section { min-height: 1230px !important; padding-top: 56px !important; padding-bottom: 56px !important; break-after: page; }
       section, .cta-section, footer { break-inside: avoid; }
       .section-tag, .section-h, .section-sub, .calc-section-label { break-after: avoid; }
-      .result-row, .result-total, .result-neto, .hstat, .input-group, .exec-card, .cb-grid > div,
+      .ba-row, .result-row, .result-total, .result-neto, .hstat, .input-group, .exec-card, .cb-grid > div,
       .ip-grid > div > div, .calc-wrapper > div { break-inside: avoid; }
       .calc-wrapper, .calc-card, .calc-grid { break-inside: avoid; }
       [style*="position:sticky"], [style*="position: sticky"] { position: static !important; }
       input[type=range] { display: none !important; }
       .cta-btn { display: none !important; }
     }
+    @media(max-width:768px){ .ba-row { grid-template-columns: 1fr !important; gap: 6px !important; } .ba-arrow { display: none !important; } .ba-head { display: none !important; } }
+    @media(min-width:769px){ nav { flex-wrap: nowrap; } nav .nav-pill { white-space: nowrap; } nav a[href^="#"] { white-space: nowrap; letter-spacing: 0.04em !important; } }
 </style>
 <script>document.documentElement.classList.add('locked');</script>
 </head>
@@ -669,8 +681,11 @@ lang="es">
     </a>
   </div>
   <div style="display:flex;align-items:center;gap:20px;">
-    <div class="nav-links" style="display:flex;gap:20px;">
+    <div class="nav-links" style="display:flex;gap:14px;white-space:nowrap;">
       <a href="#sec-hero" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">Tarjetas</a>
+      <a href="#sec-checkin" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">Check-in</a>
+      <a href="#sec-dia" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">Un día</a>
+      <a href="#sec-antes" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">Antes / Después</a>
       <a href="#sec-pay" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--text-muted)'">Jeeves Pay</a>
       <a href="#sec-control" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-muted)'">Control</a>
       <a href="#sec-contabilidad" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">Contable</a>
@@ -687,6 +702,7 @@ lang="es">
   <div class="eyebrow reveal">Control total del gasto empresarial</div>
   <h1 class="reveal">Tarjetas que<br><em>obedecen tus reglas.</em></h1>
   <p class="hero-sub reveal">Crea, controla y monitorea cada tarjeta de tu empresa — por usuario, área o evento — con límites en tiempo real, visibilidad total y sin fricción.</p>
+  <p class="reveal" style="font-size:clamp(17px,2.4vw,22px);font-weight:800;color:var(--gold);max-width:640px;line-height:1.4;margin:-24px auto 44px;text-align:center;">Despegar acompaña a millones de viajeros. Jeeves acompaña a los suyos.</p>
 
   <div class="hero-card-wrap reveal">
     <div class="hero-card">
@@ -742,10 +758,169 @@ lang="es">
 <!-- ══════════════════════════════════
      SECCIÓN — PRECIOS POR TIER (MXN)
 ══════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     SECCIÓN — CHECK-IN
+═══════════════════════════════════════════════ -->
+<section id="sec-checkin" class="section" style="background:var(--black-3);">
+  <div class="section-inner">
+
+    <div class="reveal">
+      <div class="section-tag">Check-in</div>
+      <h2 class="section-h">Despegar acompaña a millones de viajeros.<br><em style="font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Jeeves acompaña a los suyos.</em></h2>
+      <p class="section-sub" style="max-width:780px;">Cada día, Despegar ayuda a millones de personas a viajar mejor. Pero cuando quienes viajan son sus propios empleados, la experiencia todavía depende de tarjetas bancarias sin billetera móvil, comprobantes que se persiguen, reembolsos que pasan por varios sistemas y auditorías hechas casi a mano. Queremos que sus viajeros vivan del lado interno la misma experiencia que Despegar ofrece a sus clientes: simple, ágil y sin fricciones.</p>
+    </div>
+
+    <div class="reveal" style="background:var(--black-2);border:1px solid var(--gold-border);border-radius:18px;padding:28px 30px;">
+      <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:6px;">✈️ Check-in: lo que escuchamos</div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">Antes de hablar de Jeeves, queremos confirmar que entendimos su punto de partida:</p>
+      <div class="ip-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:18px 20px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Punto de partida</div>
+          <div style="font-size:14px;color:var(--text-primary);line-height:1.7;">Hoy Despegar gestiona sus gastos con procesos manuales, una auditoría que recae en una sola persona, tarjetas sin billetera móvil, dependencia de Citibank y reembolsos que pasan por varios sistemas.</div>
+        </div>
+        <div style="background:rgba(201,168,76,0.07);border:1px solid var(--gold-border);border-radius:12px;padding:18px 20px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Meta</div>
+          <div style="font-size:14px;color:var(--text-primary);line-height:1.7;">Su meta es operar en una sola plataforma, con menos integraciones, a más tardar en marzo de 2027*.</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:12px;">*Depende de las integraciones por realizar. Cada integración, dependiendo de las APIs, puede tomar aproximadamente 3 meses como mínimo en realizarse.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECCIÓN — UN DÍA CON JEEVES
+═══════════════════════════════════════════════ -->
+<section id="sec-dia" class="section" style="background:var(--black);">
+  <div class="section-inner">
+
+    <div class="reveal">
+      <div class="section-tag">Un día con Jeeves</div>
+      <h2 class="section-h">Su equipo viaja ligero.<br><em style="font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Nosotros nos encargamos del resto.</em></h2>
+    </div>
+
+    <div class="reveal" style="display:flex;flex-direction:column;gap:12px;margin-top:40px;">
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.10);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🧳</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Antes de embarcar</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">Lucía trabaja en Despegar y viaja a Bogotá por una reunión con proveedores. Antes de embarcar, agrega su tarjeta virtual Jeeves a la billetera de su celular.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.10);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📱</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Al aterrizar</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">Al aterrizar, paga el taxi con el teléfono. Recibe la notificación del gasto, le saca una foto al recibo y queda vinculado a la transacción.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.10);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🍽️</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">En la noche</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">En la noche, una cena se paga en efectivo: Lucía la solicita como reembolso desde la app.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.10);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">✅</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Aprobación en un minuto</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">Su jefe recibe la solicitud, ve el gasto con su comprobante y lo aprueba en un minuto. El reembolso llega a la cuenta de Lucía en su moneda local. El gasto queda listo para el asiento contable de la semana.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.10);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏢</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">De regreso en la oficina</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">Cuando Lucía vuelve a la oficina, no tiene nada que rendir.</div>
+          </div>
+        </div>
+    </div>
+
+    <div class="reveal" style="margin-top:20px;background:rgba(201,168,76,0.07);border:1px solid var(--gold-border);border-radius:16px;padding:22px 26px;font-size:15px;font-weight:700;color:var(--gold);line-height:1.6;">Eso es lo que significa que Jeeves sea un compañero de viaje y no solo una tarjeta.</div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECCIÓN — ANTES Y DESPUÉS
+═══════════════════════════════════════════════ -->
+<section id="sec-antes" class="section" style="background:var(--black-3);">
+  <div class="section-inner">
+
+    <div class="reveal">
+      <div class="section-tag">Antes y después</div>
+      <h2 class="section-h">De la rendición manual<br><em style="font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">al piloto automático.</em></h2>
+      <p class="section-sub">Despegar con Jeeves ✈️</p>
+    </div>
+
+    <div class="reveal" style="background:var(--black-2);border:1px solid var(--gold-border);border-radius:18px;padding:22px;">
+      <div class="ba-row ba-head" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;padding:0 18px 12px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
+        <div></div><div>Antes</div><div class="ba-arrow"></div><div style="color:var(--gold);">Despegar con Jeeves</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">💳 Tarjetas</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Bancarias, sin billetera móvil</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Virtuales en el celular y físicas cuando se necesiten</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">🧾 Comprobantes</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Rendición posterior al viaje</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Captura en el momento, conciliada con la transacción</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">🔍 Auditoría</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Script, agente propio y revisión manual</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Políticas por país y alertas de información faltante</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">✅ Aprobaciones</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Fuera del flujo del gasto</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">El jefe directo aprueba en la plataforma</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">💸 Reembolsos</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Banco, Kyriba e integraciones</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Pago directo en moneda local</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">📊 Contabilidad</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Proceso manual</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Asiento semanal en CSV para Oracle GL</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">📈 Reportería</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Dispersa</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Vistas por país, entidad y categoría, más una vista consolidada</div>
+        </div>
+        <div class="ba-row" style="display:grid;grid-template-columns:170px 1fr 24px 1fr;gap:14px;align-items:center;background:var(--black-3);border:1px solid var(--black-4);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:13px;font-weight:800;">🧰 Herramientas</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">Tres o cuatro</div>
+          <div class="ba-arrow" style="color:var(--gold);font-weight:800;text-align:center;">→</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.5;">Una sola</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ══════════════════════════════════
      SECCIÓN — JEEVES PAY
 ══════════════════════════════════════ -->
-<section id="sec-pay" class="section" style="background:var(--black-3);">
+<section id="sec-pay" class="section" style="background:var(--black);">
   <div class="section-inner">
 
     <div class="reveal">
@@ -819,7 +994,8 @@ lang="es">
         <div style="background:var(--black-2);border:1px solid var(--pacific-border);border-radius:16px;padding:22px 24px;">
           <div style="font-size:22px;margin-bottom:10px;">🌐</div>
           <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Reembolsos en diferentes países</div>
-          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Reembolsa en distintos países y monedas desde una sola plataforma, sin intermediarios bancarios.</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Reembolsa en distintos países y monedas desde una sola plataforma, sin intermediarios bancarios.*</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:8px;">* Referirse a la tabla compartida en la que mencionamos en qué monedas se pueden realizar pagos locales</div>
         </div>
         <div style="background:var(--black-2);border:1px solid var(--black-4);border-radius:16px;padding:22px 24px;">
           <div style="font-size:22px;margin-bottom:10px;">⚡</div>
@@ -843,7 +1019,7 @@ lang="es">
 <!-- ══════════════════════════════════
      SECCIÓN — PLATAFORMA DE CONTROL
 ══════════════════════════════════════ -->
-<section id="sec-control" class="section" style="background:var(--black);">
+<section id="sec-control" class="section" style="background:var(--black-3);">
   <div class="section-inner">
 
     <div class="reveal">
@@ -932,7 +1108,7 @@ lang="es">
 <!-- ══════════════════════════════════
      SECCIÓN — AUTOMATIZACIÓN CONTABLE
 ══════════════════════════════════════ -->
-<section id="sec-contabilidad" class="section" style="background:var(--black-3);">
+<section id="sec-contabilidad" class="section" style="background:var(--black);">
   <div class="section-inner">
 
     <div class="reveal">
@@ -1020,7 +1196,7 @@ lang="es">
 <!-- ═══════════════════════════════════════════════
      SECCIÓN — CASHBACK
 ═══════════════════════════════════════════════ -->
-<section id="sec-cashback" class="section" style="background:var(--black);">
+<section id="sec-cashback" class="section" style="background:var(--black-3);">
   <div class="section-inner">
 
     <div class="reveal">
@@ -1045,7 +1221,7 @@ lang="es">
 <!-- ══════════════════════════════════
      SECCIÓN — CALCULADORA DINÁMICA
 ══════════════════════════════════════ -->
-<section id="sec-calc" class="section" style="background:var(--black-3);">
+<section id="sec-calc" class="section" style="background:var(--black);">
   <div class="section-inner">
 
     <div class="reveal">
