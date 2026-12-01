@@ -5,7 +5,11 @@ lang="es">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeeves — Propuesta · Despegar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fuente en segundo plano: si Google Fonts tarda o está bloqueado, la página se muestra igual con fuente del sistema -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap"></noscript>
   <style>
     :root {
       --black:   #0A0A0C;
@@ -31,7 +35,7 @@ lang="es">
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Urbanist', -apple-system, sans-serif;
+      font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--black);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
@@ -620,6 +624,8 @@ lang="es">
     }
     @media(max-width:768px){ .ba-row { grid-template-columns: 1fr !important; gap: 6px !important; } .ba-arrow { display: none !important; } .ba-head { display: none !important; } }
     @media(min-width:769px){ nav { flex-wrap: nowrap; } nav .nav-pill { white-space: nowrap; } nav a[href^="#"] { white-space: nowrap; letter-spacing: 0.04em !important; } }
+    .calc-full { padding: 32px 40px; border-top: 1px solid var(--black-4); }
+    @media(max-width:768px){ .calc-full { padding: 24px 20px; } .int-grid { grid-template-columns: 1fr !important; } }
 </style>
 <script>document.documentElement.classList.add('locked');</script>
 </head>
@@ -745,7 +751,7 @@ lang="es">
     <div class="hstat"><div class="hstat-num">⚡</div><div class="hstat-label">Emisión instantánea</div></div>
     <div class="hstat"><div class="hstat-num">150+</div><div class="hstat-label">Países aceptados</div></div>
     <div class="hstat"><div class="hstat-num">0</div><div class="hstat-label">Sorpresas al mes</div></div>
-    <div class="hstat"><div class="hstat-num">800</div><div class="hstat-label">Usuarios</div><div style="font-size:9px;color:var(--text-muted);margin-top:4px;">adicional USD 6 / usuario</div></div>
+    <div class="hstat"><div class="hstat-num">800</div><div class="hstat-label">Usuarios incluidos</div><div style="font-size:9px;color:var(--text-muted);margin-top:4px;">(Revisar costo de usuario adicional)</div></div>
   </div>
 
   <div class="scroll-hint">
@@ -1240,11 +1246,10 @@ lang="es">
 
       <div class="calc-body">
 
-        <!-- LEFT: Inputs -->
+        <!-- LEFT: Configuración -->
         <div class="calc-left">
           <div class="calc-section-label">📋 Configura tu empresa · Precios en USD</div>
 
-          <!-- Usuarios incluidos -->
           <div class="input-group">
             <label class="input-label">Usuarios incluidos</label>
             <div class="input-row">
@@ -1252,201 +1257,65 @@ lang="es">
               <span class="input-suffix">usuarios</span>
             </div>
             <input id="usuarios_range" type="range" min="500" max="1500" step="50" value="800" oninput="syncUsers('range')" style="width:100%;margin-top:12px;accent-color:var(--gold);cursor:pointer;">
-            <div class="input-hint" style="margin-top:8px;">Rango: 500 a 1,500 usuarios · USD 6 por usuario / mes · <span style="color:var(--gold);font-weight:700;">500 FF incluidas</span></div>
+            <div class="input-hint" style="margin-top:8px;"><span style="color:var(--gold);font-weight:700;">200 FF incluidas</span></div>
           </div>
-
-          <!-- Bonificación por pronto pago -->
-          <div class="input-group" style="border-top:1px solid var(--black-4);padding-top:22px;margin-top:4px;">
-            <label class="input-label">Bonificación por pronto pago</label>
-            <div id="pp_box" onclick="togglePP()"
-              style="background:var(--black-3);border:1.5px solid var(--black-4);border-radius:10px;
-                     padding:14px 16px;cursor:pointer;transition:all 0.2s;position:relative;margin-top:4px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <div id="pp_label" style="font-size:13px;font-weight:700;color:var(--text-muted);">🎁 Pago Anual = a bonificación de 2 mensualidades</div>
-                <div id="pp_check" class="exec-check" style="flex-shrink:0;">✓</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Descuento -->
-          <div class="input-group" id="descuento-group" style="display:none;">
-            <label class="input-label">Descuento negociado (%)</label>
-            <div class="input-row">
-              <input id="descuento" class="calc-input" type="number" value="0" min="0" max="50" step="1" oninput="recalc()">
-              <span class="input-suffix">%</span>
-            </div>
-            <div class="input-hint">Descuento aplicado sobre precio de tier</div>
-          </div>
-
-          <!-- FotoFacturas toggle -->
-          <!-- Integraciones -->
-          <div style="border-top:1px solid var(--black-4);padding-top:22px;margin-top:4px;">
-            <div class="calc-section-label">🔌 Integraciones</div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Integración con Kyriba</div>
-                <div class="result-sub">Si cuentan con APIs disponibles · pago único</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--gold);">USD 90,000</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Implementation Fee</div>
-                <div class="result-sub">Pago único</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--gold);">USD 3,000</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Importación CSV desde Oracle</div>
-                <div class="result-sub">Si es una integración directa con Oracle, serían USD 90,000 por instancia.</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--green);">Incluido</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Archivo de empleados para actualizar permisos y roles</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--green);">Incluido</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Transacciones de Citibank a Jeeves</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--amber);">Por confirmar</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div class="result-name">Política para mostrar que todas las transacciones estuvieron dentro de la política</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" style="font-size:15px;color:var(--amber);">Por confirmar</div>
-              </div>
-            </div>
-          </div>
-          <div class="result-total" style="margin-top:14px;padding:22px 20px;">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div style="font-size:15px;font-weight:800;">🔌 Total Integraciones / Conexiones</div>
-                <div class="result-sub" style="color:var(--amber);font-weight:700;margin-top:4px;">Pago único · Kyriba + Implementation Fee</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" id="res_int_usd" style="font-size:26px;">USD 0</div>
-              </div>
-            </div>
-          </div>
-          <div style="margin-top:12px;font-size:11px;color:var(--text-muted);line-height:1.6;">
-            * Los conceptos marcados como “Por confirmar” no están incluidos en el total.
-          </div>
-          <div style="margin-top:12px;font-size:11px;color:var(--text-muted);line-height:1.6;">
-            * Dependiendo de las APIs y la documentación recibida, las integraciones tienen un tiempo de entrega de 3 meses.
-          </div>
-          </div>
-
         </div>
 
-        <!-- RIGHT: Results -->
-        <div class="calc-right">
-          <div class="calc-section-label">✅ Resumen de Inversión Anual</div>
-
-          <!-- Desglose plataforma -->
-          <div class="result-row">
-            <div class="result-row-top">
-              <div>
-                <div class="result-name">Usuarios incluidos</div>
-                <div class="result-sub" id="res_users_usd_sub">800 usuarios × USD 6 × 12 meses</div>
-              </div>
-              <div class="result-amounts">
-                <div class="result-mxn" id="res_users_usd" style="font-size:17px;">USD 0</div>
-              </div>
-            </div>
+        <!-- RIGHT: Total plataforma -->
+        <div class="calc-right" style="display:flex;flex-direction:column;">
+          <div class="calc-section-label">✅ Inversión Anual de Plataforma</div>
+          <div class="result-total" style="margin-bottom:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px 22px;">
+            <div style="font-size:14px;font-weight:800;">💳 Total Plataforma Jeeves</div>
+            <div class="result-mxn" id="res_total_usd" style="font-size:32px;">USD 0 / año</div>
+            <div class="result-sub" id="res_total_usd_sub" style="margin-top:2px;">800 usuarios incluidos · 200 FF incluidas</div>
           </div>
-
-          <div class="result-row">
-            <div class="result-row-top">
-              <div>
-                <div class="result-name">Platform Fee</div>
-                <div class="result-sub" id="res_pfee_usd_sub">Cuota anual de plataforma</div>
-              </div>
-              <div class="result-amounts">
-                <div class="result-mxn" id="res_pfee_usd" style="font-size:17px;">USD 0</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-row" id="res_pp_platform_row" style="display:none;">
-            <div class="result-row-top">
-              <div>
-                <div class="result-name">Bonificación por pronto pago</div>
-                <div class="result-sub">Pago anual · 2 mensualidades bonificadas</div>
-              </div>
-              <div class="result-amounts">
-                <div class="result-mxn green" id="res_pp_platform_usd" style="font-size:17px;">− USD 0</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Total Usuarios + Platform Fee -->
-          <div class="result-total">
-            <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
-              <div>
-                <div style="font-size:14px;font-weight:800;">💳 Total Usuarios + Platform Fee</div>
-                <div class="result-sub" id="res_total_usd_sub" style="margin-top:3px;">Usuarios incluidos + Platform Fee</div>
-              </div>
-              <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
-                <div class="result-mxn" id="res_total_usd" style="font-size:24px;">USD 0 / año</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-row">
-            <div class="result-row-top">
-              <div>
-                <div class="result-name">Maintenance Fee</div>
-                <div class="result-sub" id="res_mfee_usd_sub">Anual (Solo en caso de integraciones)</div>
-              </div>
-              <div class="result-amounts">
-                <div class="result-mxn" id="res_mfee_usd" style="font-size:17px;">USD 0</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Savings separator -->
-          <div style="border-top:1px solid var(--black-4);margin:20px 0;"></div>
-          <div class="calc-section-label">🎁 Beneficios & Ahorros</div>
-          <div class="result-row">
-            <div class="result-row-top">
-              <div>
-                <div class="result-name">Cashback</div>
-                <div class="result-sub">Depende del gasto, el tipo de producto y el mercado de donde se haga la transacción. Para más especificaciones, ve a la sección <a href="#sec-cashback" style="color:var(--gold);">Cashback</a>.</div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
 
+      <!-- Integraciones -->
+      <div class="calc-full">
+        <div class="calc-section-label">🔌 Integraciones</div>
+        <div class="result-total" style="margin-top:14px;padding:22px 20px;">
+          <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
+            <div>
+              <div style="font-size:15px;font-weight:800;">🔌 Total Integraciones / Conexiones</div>
+              <div class="result-sub" style="color:var(--gold);font-weight:800;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;">Pago único (Integración Kyriba + ERP + Contabilidad)</div>
+            </div>
+            <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
+              <div class="result-mxn" id="res_int_usd" style="font-size:26px;">USD 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-row" style="margin-top:10px;">
+          <div class="result-row-top" style="flex-wrap:nowrap;align-items:center;">
+            <div>
+              <div class="result-name">Maintenance Fee</div>
+              <div style="display:inline-block;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--pacific);background:rgba(81,172,188,0.10);border:1px solid var(--pacific-border);border-radius:999px;padding:3px 10px;">Recurrente · anual a partir del año 2</div>
+            </div>
+            <div class="result-amounts" style="flex-shrink:0;white-space:nowrap;">
+              <div class="result-mxn" style="font-size:17px;color:var(--gold);">USD 30,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;font-size:11px;color:var(--text-muted);line-height:1.6;">
+          * Dependiendo de las APIs y la documentación recibida, las integraciones tienen un tiempo de entrega de 3 meses.
+        </div>
+      </div>
+
+      <!-- Beneficios & Ahorros -->
+      <div class="calc-full">
+        <div class="calc-section-label">🎁 Beneficios & Ahorros</div>
+        <div class="result-row" style="margin-bottom:0;">
+          <div class="result-row-top">
+            <div>
+              <div class="result-name">Cashback</div>
+              <div class="result-sub">Depende del gasto, el tipo de producto y el mercado de donde se haga la transacción. Para más especificaciones, ve a la sección <a href="#sec-cashback" style="color:var(--gold);">Cashback</a>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div><!-- /calc-wrapper -->
 
@@ -1593,7 +1462,6 @@ var FF_BASE_FACTURAS = 200; // 200 fotofacturas incluidas en precio base (oculta
 
 var selectedFF = 0;
 var customFF   = 0; // FotoFacturas ingresadas manualmente por el cliente
-var prontoPagoSelected = false; // Bonificación por pronto pago (pago anual)
 
 // ──────────────────────────────────
 //  FORMATTERS
@@ -1680,10 +1548,9 @@ function applyCustomFF() {
 // ──────────────────────────────────
 //  MAIN RECALC
 // ──────────────────────────────────
-var USER_PRICE = 6;        // USD por usuario / mes
+var USER_PRICE = 6.2708;   // USD por usuario / mes
 var PLATFORM_FEE = 2400;   // USD / año
-var MAINTENANCE_FEE = 10000; // USD / año
-var INTEGRACIONES_USD = 90000 + 3000; // Kyriba + Implementation Fee (pagos únicos)
+var INTEGRACIONES_USD = 90000 + 30000 + 30000; // Kyriba + ERP + Contabilidad (pagos únicos)
 
 function getUsers() {
   var v = parseInt(document.getElementById('usuarios_incl').value);
@@ -1705,64 +1572,14 @@ function clampUsers() {
 }
 
 function recalc() {
-  var prontoPagoActivo = prontoPagoSelected;
   var users = getUsers();
+  var totalAnoUSD = users * USER_PRICE * 12 + PLATFORM_FEE;
 
-  highlightTier(3);
-  var t4el = document.getElementById('t4_usd');
-  if (t4el) t4el.textContent = 'USD 8.00';
-
-  var usersAnoUSD = users * USER_PRICE * 12;
-  var platAnoUSD = usersAnoUSD + PLATFORM_FEE;
-
-  // Bonificación por pronto pago — 2 mensualidades (2/12 de usuarios + plataforma anual)
-  var ppUSD = prontoPagoActivo ? (platAnoUSD / 12) * 2 : 0;
-
-  setText('res_users_usd', fusd(usersAnoUSD));
-  setText('res_users_usd_sub', users.toLocaleString('en-US') + ' usuarios × USD 6 × 12 meses');
-  setText('res_pfee_usd', fusd(PLATFORM_FEE));
-  setText('res_mfee_usd', fusd(MAINTENANCE_FEE));
-  var totalPlatUSD = platAnoUSD - ppUSD;
-  setText('res_total_usd', fusd(totalPlatUSD) + ' / año');
-  setText('res_total_usd_sub', ppUSD > 0 ? 'Usuarios incluidos + Platform Fee − bonificación por pronto pago' : 'Usuarios incluidos + Platform Fee');
+  setText('res_total_usd', fusd(totalAnoUSD) + ' / año');
+  setText('res_total_usd_sub', users.toLocaleString('en-US') + ' usuarios incluidos · 200 FF incluidas');
   setText('res_int_usd', fusd(INTEGRACIONES_USD));
-
-  if (ppUSD > 0) {
-    show('res_pp_platform_row');
-    setText('res_pp_platform_usd', '− ' + fusd(ppUSD));
-  } else {
-    hide('res_pp_platform_row');
-  }
 } // end recalc
 
-
-function togglePP() {
-  prontoPagoSelected = !prontoPagoSelected;
-  var box = document.getElementById('pp_box');
-  var check = document.getElementById('pp_check');
-  if (prontoPagoSelected) {
-    box.style.background = 'rgba(201,168,76,0.10)';
-    box.style.border = '1.5px solid var(--gold)';
-    document.getElementById('pp_label').style.color = 'var(--gold)';
-    if (check) {
-      check.style.background = 'var(--green)';
-      check.style.borderColor = 'var(--green)';
-      check.style.color = '#0A0A0C';
-      check.style.boxShadow = '0 0 8px rgba(74,188,160,0.4)';
-    }
-  } else {
-    box.style.background = 'var(--black-3)';
-    box.style.border = '1.5px solid var(--black-4)';
-    document.getElementById('pp_label').style.color = 'var(--text-muted)';
-    if (check) {
-      check.style.background = 'var(--black-3)';
-      check.style.borderColor = 'var(--black-4)';
-      check.style.color = 'transparent';
-      check.style.boxShadow = 'none';
-    }
-  }
-  recalc();
-}
 
 function setText(id, val) {
   var el = document.getElementById(id);
